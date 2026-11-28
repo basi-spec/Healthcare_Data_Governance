@@ -1,0 +1,9 @@
+Log ID,Row / Patient,Column,Issue type,What was found,Original value,Action taken,Reason
+E01,All rows,BloodPressure,Format,Two numbers stored in one text cell (e.g. '138/88'); cannot be filtered or checked by number.,All 10 values,Split into SystolicBP and DiastolicBP in Clean_Data. Original column kept unchanged.,Mechanical change. No value invented.
+E02,PAT-210,DosageMg,Observation (unusual scale),0.05 mg is far smaller than other doses (2 to 850).,0.05,No change.,Plausible: Levothyroxine is dosed in micrograms (0.05 mg = 50 mcg). Needs a clinical reviewer to confirm. Not a data error.
+E03,All rows,DosageMg,Observation (units / comparability),Dose sizes are not comparable across different drugs.,n/a,No change. Documented in dictionary.,A 10 mg dose of one drug is not 'more' or 'less' than 500 mg of another.
+E04,All rows,CholesterolLevel,Documentation gap,Unit is not stated in the file.,n/a,No change. Unit recorded in dictionary as 'not stated (mg/dL is typical for values in this range)'.,"Assumption, not confirmed. Do not convert or compare with other sources until confirmed."
+E05,"PAT-203, PAT-209",BloodPressure / CholesterolLevel,"Observation (clinically high, valid)","145/92 with 245, and 150/95 with 260 are high, but inside the plausible ranges.",See left,No change.,"High is not the same as wrong. Range checks find data errors, not clinical risk. Do not remove real patient values."
+E06,All rows,PatientID,Check passed,Duplicate patient IDs: 0 found.,n/a,None needed.,Rule V01.
+E07,All rows,All columns,Check passed,Missing values: 0 found. Wrong data types: 0 found. Out-of-range values: 0 found.,n/a,None needed. Nothing imputed.,Rules V02-V15.
+E08,Whole dataset,n/a,Limitation,Only 10 records. Too small for statistics and for a re-identification risk check.,n/a,Documented.,Results should not be generalised.

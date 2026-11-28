@@ -1,0 +1,13 @@
+Column,Meaning,Data type,Allowed values / range,Privacy group,Sensitivity,Notes
+PatientID,Unique synthetic code for each patient record,Text,Format PAT-###; unique,Administrative,Low,Not a real hospital ID.
+Age,Patient age in whole years,Integer,0 to 120 (observed 29 to 76),Indirect identifier,Medium,Quasi-identifier. Combine with care.
+Gender,Patient gender as recorded,Text (category),"Male, Female",Indirect identifier,Medium,Quasi-identifier.
+Diagnosis,Main condition being treated,Text (category),Not blank,Clinical,High,Health data.
+PrimaryMedication,Main drug prescribed,Text (category),Not blank,Clinical,High,Reveals the condition.
+DosageMg,Dose of the primary medication in milligrams,Decimal,Greater than 0 (observed 0.05 to 850),Clinical,Medium,Not comparable across drugs (E03). 0.05 reviewed (E02).
+TreatmentDurationDays,Length of treatment in days,Integer,1 to 3650 (observed 14 to 365),Clinical,Medium,No calendar dates present.
+Readmitted,Whether the patient was readmitted to hospital,Text (category),"Yes, No",Clinical,Medium,Outcome flag.
+BloodPressure,Blood pressure as 'systolic/diastolic' in mmHg,Text,Contains '/',Clinical,Medium,Original kept; split into the two columns below.
+CholesterolLevel,Cholesterol lab value,Integer,80 to 500 (observed 175 to 260),Clinical,Medium,Unit not stated; mg/dL assumed (E04).
+SystolicBP (derived),"Top blood pressure number, taken from BloodPressure",Integer,70 to 250 mmHg,Clinical,Medium,Created in Clean_Data by formula.
+DiastolicBP (derived),"Bottom blood pressure number, taken from BloodPressure",Integer,40 to 150 mmHg,Clinical,Medium,Created in Clean_Data by formula.
